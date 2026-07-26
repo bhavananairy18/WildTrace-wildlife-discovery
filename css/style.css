@@ -1,0 +1,1548 @@
+/* ==========================================================================
+   WILDTRACE - Design System & Global Styles (Subtle Emerald Refinement Edition)
+   Concept: AI-Powered Biodiversity Discovery & Conservation Platform
+   Aesthetic: Premium Dark Forest, Emerald, Mint & Subtle Cyan Accent System
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS Variables & Design Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Color Palette - Preserved Master System */
+  --bg-dark: #030704;
+  --bg-dark-alt: #060e09;
+  --bg-card: rgba(8, 20, 14, 0.65);
+  --bg-card-hover: rgba(14, 32, 23, 0.85);
+  --bg-glass: rgba(5, 12, 8, 0.78);
+  
+  --accent-emerald: #10B981;
+  --accent-emerald-dark: #059669;
+  --accent-mint: #10F9A3;
+  --accent-cyan: #06B6D4;
+  --accent-teal: #14B8A6;
+  --accent-gold: #F59E0B;
+  --accent-gold-glow: rgba(245, 158, 11, 0.35);
+  
+  --text-main: #F9FAFB;
+  --text-muted: #9CA3AF;
+  --text-dim: #6B7280;
+  
+  --border-subtle: rgba(16, 185, 129, 0.18);
+  --border-highlight: rgba(16, 249, 163, 0.4);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  
+  --glow-emerald: 0 0 30px rgba(16, 185, 129, 0.25);
+  --glow-mint: 0 0 35px rgba(16, 249, 163, 0.4);
+  --glow-gold: 0 0 35px rgba(245, 158, 11, 0.3);
+  
+  /* Typography */
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  /* Sizing */
+  --container-width: 1280px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+  
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Base Setup with Subtle Deep Forest Atmospheric Tint (1% Refinement)
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-dark);
+  background-image: 
+    radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.1) 0%, transparent 60%),
+    radial-gradient(circle at 10% 40%, rgba(5, 150, 105, 0.06) 0%, transparent 55%),
+    radial-gradient(circle at 85% 75%, rgba(20, 184, 166, 0.05) 0%, transparent 60%),
+    linear-gradient(to bottom, #030704 0%, #060e09 50%, #030704 100%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Layer 2: Topographic Contour Survey Overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: url("data:image/svg+xml,%3Csvg width='800' height='800' viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M 100 100 Q 250 50 400 150 T 700 200' fill='none' stroke='%2310F9A3' stroke-width='0.75' opacity='0.04'/%3E%3Cpath d='M 50 300 Q 300 200 550 350 T 750 400' fill='none' stroke='%2310F9A3' stroke-width='0.75' opacity='0.035'/%3E%3Cpath d='M 150 500 Q 350 400 600 550 T 800 600' fill='none' stroke='%2306B6D4' stroke-width='0.75' opacity='0.035'/%3E%3Cpath d='M 0 700 Q 200 600 450 720 T 700 750' fill='none' stroke='%2310B981' stroke-width='0.75' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 600px 600px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.8;
+}
+
+/* Layer 7: Fine Organic Noise Texture Overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.65;
+}
+
+/* Layer 8: Mouse-Reactive Ambient Spotlight Glow */
+#cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 600px;
+  height: 600px;
+  margin-left: -300px;
+  margin-top: -300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16, 249, 163, 0.07) 0%, rgba(6, 182, 212, 0.035) 45%, transparent 70%);
+  pointer-events: none;
+  z-index: 9997;
+  transition: transform 0.08s ease-out, opacity 0.3s ease;
+  mix-blend-mode: screen;
+}
+
+/* Layer 3 & 5: Ambient Canvas Background */
+#particle-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.75;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-mint);
+  outline-offset: 4px;
+}
+
+/* Layout Container */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Section Wrapper with Subtle Ambient Spotlights */
+.section {
+  padding: 7.5rem 0;
+  position: relative;
+  z-index: 1;
+}
+
+.intro-section {
+  background: radial-gradient(circle at 20% 50%, rgba(16, 185, 129, 0.08) 0%, transparent 60%);
+}
+
+.living-world-section {
+  background: radial-gradient(circle at 80% 30%, rgba(6, 182, 212, 0.08) 0%, transparent 65%);
+}
+
+.ai-section {
+  background: radial-gradient(circle at 50% 40%, rgba(16, 249, 163, 0.065) 0%, transparent 70%);
+}
+
+.glance-section {
+  background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.09) 0%, transparent 75%);
+  border-top: 1px solid var(--border-glass);
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.conservation-section {
+  background: radial-gradient(circle at 30% 70%, rgba(20, 184, 166, 0.075) 0%, transparent 60%);
+}
+
+/* Section Divider */
+.section-divider {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1.5rem 0;
+}
+
+.divider-line {
+  width: 2px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--accent-mint), var(--accent-cyan), transparent);
+}
+
+.divider-badge {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent-mint);
+  background: rgba(3, 7, 4, 0.94);
+  border: 1px solid var(--border-subtle);
+  padding: 0.3rem 1.1rem;
+  border-radius: var(--radius-full);
+  margin-top: -14px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Typography Utilities */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent-mint);
+  background: rgba(16, 249, 163, 0.08);
+  border: 1px solid rgba(16, 249, 163, 0.25);
+  padding: 0.4rem 1.1rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 1.25rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(16, 249, 163, 0.1);
+}
+
+.section-tag::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background-color: var(--accent-mint);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-mint);
+}
+
+.heading-primary {
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 5.8vw, 5rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--text-main);
+  margin-bottom: 1.5rem;
+}
+
+.heading-secondary {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.8vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--text-main);
+  margin-bottom: 1.25rem;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #FFFFFF 15%, var(--accent-mint) 65%, var(--accent-cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-lead {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  max-width: 680px;
+  line-height: 1.75;
+}
+
+/* Premium Shimmer Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.95rem 2.2rem;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+  text-transform: capitalize;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transition: left 0.6s ease-in-out;
+}
+
+.btn:hover::after {
+  left: 100%;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-emerald) 0%, var(--accent-emerald-dark) 100%);
+  color: #030704;
+  font-weight: 700;
+  box-shadow: var(--glow-emerald);
+  border: 1px solid rgba(16, 249, 163, 0.5);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--accent-mint) 0%, var(--accent-emerald) 100%);
+  box-shadow: var(--glow-mint);
+  transform: translateY(-3px) scale(1.02);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(16px);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(16, 249, 163, 0.4);
+  color: var(--accent-mint);
+  transform: translateY(-3px) scale(1.02);
+}
+
+/* --------------------------------------------------------------------------
+   3. Navigation Bar
+   -------------------------------------------------------------------------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 1.5rem 0;
+  transition: all var(--transition-normal);
+}
+
+.navbar.scrolled {
+  padding: 0.85rem 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--text-main);
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, rgba(16, 249, 163, 0.25) 0%, rgba(3, 7, 4, 0.9) 100%);
+  border: 1px solid var(--accent-mint);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-mint);
+  box-shadow: var(--glow-emerald);
+  transition: transform var(--transition-normal);
+}
+
+.brand-logo:hover .brand-icon {
+  transform: rotate(45deg);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-link {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color var(--transition-fast);
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent-mint);
+  transition: width var(--transition-normal);
+  border-radius: 2px;
+}
+
+.nav-link:hover {
+  color: var(--text-main);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mobile-toggle {
+  display: none;
+  font-size: 1.5rem;
+  color: var(--text-main);
+}
+
+/* --------------------------------------------------------------------------
+   4. Hero Section with Cinematic Depth
+   -------------------------------------------------------------------------- */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 6rem;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.hero-bg-img {
+  width: 110%;
+  height: 110%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.42;
+  filter: contrast(1.15) brightness(0.8);
+  transform: translate(0, 0) scale(1.05);
+  transition: transform 0.2s ease-out;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 60% 40%, rgba(16, 185, 129, 0.18) 0%, transparent 65%),
+              linear-gradient(to bottom, rgba(3, 7, 4, 0.4) 0%, var(--bg-dark) 95%);
+}
+
+.hero-content {
+  max-width: 840px;
+}
+
+.live-signal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: rgba(5, 14, 9, 0.88);
+  border: 1px solid rgba(16, 249, 163, 0.35);
+  padding: 0.45rem 1.25rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-family: var(--font-heading);
+  color: var(--accent-mint);
+  margin-bottom: 2.25rem;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 4px 20px rgba(16, 249, 163, 0.15);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-mint);
+  border-radius: 50%;
+  position: relative;
+}
+
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 16px;
+  height: 16px;
+  background-color: var(--accent-mint);
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: pulsePing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes pulsePing {
+  0% { transform: scale(0.5); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-family: var(--font-heading);
+  opacity: 0.85;
+}
+
+.scroll-line {
+  width: 2px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--accent-mint), transparent);
+  animation: scrollAnim 2s infinite;
+}
+
+@keyframes scrollAnim {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  50.1% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* --------------------------------------------------------------------------
+   5. Section 1: Intro (Discover the Unseen)
+   -------------------------------------------------------------------------- */
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.intro-image-wrapper {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-highlight);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), var(--glow-emerald);
+}
+
+.intro-image-wrapper img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.intro-image-wrapper:hover img {
+  transform: scale(1.06);
+}
+
+.intro-glass-tag {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  background: rgba(3, 7, 4, 0.88);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(16px);
+  padding: 0.85rem 1.35rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.editorial-quote {
+  border-left: 3px solid var(--accent-mint);
+  padding-left: 1.5rem;
+  margin: 2rem 0;
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--text-main);
+}
+
+.explore-unseen-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--accent-mint);
+  border-bottom: 1px solid rgba(16, 249, 163, 0.4);
+  padding-bottom: 0.25rem;
+  transition: all var(--transition-normal);
+}
+
+.explore-unseen-btn:hover {
+  color: var(--text-main);
+  border-color: var(--accent-mint);
+  transform: translateX(6px);
+}
+
+/* --------------------------------------------------------------------------
+   6. Interactive "Explore the Living World" Encyclopedic Showcase
+   -------------------------------------------------------------------------- */
+.ecosystem-stage-wrapper {
+  margin-top: 3rem;
+  position: relative;
+}
+
+/* Ecosystem Navigation Tabs */
+.ecosystem-nav-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.eco-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 2.2rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: rgba(8, 20, 14, 0.8);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(20px);
+  transition: all var(--transition-normal);
+}
+
+.eco-tab-btn:hover {
+  color: var(--text-main);
+  border-color: rgba(16, 249, 163, 0.4);
+  background: rgba(16, 249, 163, 0.12);
+  transform: translateY(-2px);
+}
+
+.eco-tab-btn.active {
+  color: #030704;
+  background: linear-gradient(135deg, var(--accent-mint) 0%, var(--accent-emerald) 100%);
+  border-color: var(--accent-mint);
+  font-weight: 700;
+  box-shadow: var(--glow-mint);
+}
+
+/* Showcase Grid */
+.ecosystem-encyclopedia-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2.5rem;
+  background: rgba(4, 12, 8, 0.8);
+  border: 1px solid var(--border-highlight);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  backdrop-filter: blur(24px);
+  box-shadow: 0 35px 80px rgba(0, 0, 0, 0.85), var(--glow-emerald);
+}
+
+.ecosystem-media-frame {
+  position: relative;
+  min-height: 540px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-glass);
+}
+
+.ecosystem-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 8s ease-out;
+  filter: brightness(0.88) contrast(1.15);
+}
+
+.ecosystem-media-frame:hover .ecosystem-bg-img {
+  transform: scale(1.06);
+}
+
+.ecosystem-glass-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(3, 7, 4, 0.9) 0%, rgba(3, 7, 4, 0.25) 60%, transparent 100%);
+}
+
+.ecosystem-media-tags {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  z-index: 2;
+}
+
+.eco-location-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  padding: 0.38rem 1.1rem;
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(12px);
+  margin-bottom: 0.75rem;
+  box-shadow: var(--glow-gold);
+}
+
+.eco-climate-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  background: rgba(6, 182, 212, 0.14);
+  border: 1px solid rgba(6, 182, 212, 0.35);
+  padding: 0.38rem 1.1rem;
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(12px);
+}
+
+.ecosystem-info-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  justify-content: center;
+}
+
+.eco-header-box {
+  border-bottom: 1px solid var(--border-glass);
+  padding-bottom: 1rem;
+}
+
+.eco-biome-tag {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent-mint);
+  background: rgba(16, 249, 163, 0.1);
+  border: 1px solid rgba(16, 249, 163, 0.28);
+  padding: 0.25rem 0.9rem;
+  border-radius: var(--radius-full);
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+
+.ecosystem-stage-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3.2vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: var(--text-main);
+  letter-spacing: -0.015em;
+}
+
+.eco-detail-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.eco-detail-title {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-mint);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.eco-detail-body {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.eco-threat-text {
+  color: #FCA5A5;
+  font-weight: 500;
+}
+
+.eco-conservation-text {
+  color: var(--accent-mint);
+  font-weight: 500;
+}
+
+.native-species-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-top: 0.35rem;
+}
+
+.species-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(6, 182, 212, 0.35);
+  padding: 0.4rem 0.95rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+  backdrop-filter: blur(12px);
+  transition: all var(--transition-fast);
+}
+
+.species-pill:hover {
+  background: rgba(16, 249, 163, 0.2);
+  border-color: var(--accent-mint);
+  color: var(--accent-mint);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   7. Section 3: AI Species Identifier
+   -------------------------------------------------------------------------- */
+.ai-section-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  margin-top: 3.5rem;
+  background: rgba(6, 16, 10, 0.85);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  backdrop-filter: blur(24px);
+  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.6);
+}
+
+.preset-samples-box {
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+.preset-samples-title {
+  font-size: 0.8rem;
+  font-family: var(--font-heading);
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.preset-samples-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.preset-sample-btn {
+  height: 65px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-glass);
+  position: relative;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.preset-sample-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-fast);
+}
+
+.preset-sample-btn:hover {
+  border-color: var(--accent-mint);
+  transform: translateY(-3px);
+  box-shadow: var(--glow-emerald);
+}
+
+.preset-sample-btn:hover img {
+  transform: scale(1.12);
+}
+
+.preset-sample-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(3, 7, 4, 0.88);
+  font-size: 0.68rem;
+  color: var(--text-main);
+  padding: 0.2rem;
+  text-align: center;
+  font-family: var(--font-heading);
+}
+
+.upload-dropzone {
+  border: 2px dashed rgba(16, 249, 163, 0.35);
+  border-radius: var(--radius-md);
+  background: rgba(3, 10, 6, 0.65);
+  padding: 2.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-normal);
+  cursor: pointer;
+  min-height: 420px;
+}
+
+.upload-dropzone:hover, .upload-dropzone.drag-over {
+  border-color: var(--accent-mint);
+  background: rgba(16, 249, 163, 0.07);
+  box-shadow: inset 0 0 35px rgba(16, 249, 163, 0.12);
+}
+
+.upload-icon-box {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(16, 249, 163, 0.12);
+  border: 1px solid rgba(16, 249, 163, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-mint);
+  font-size: 1.8rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--glow-emerald);
+}
+
+.upload-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.4rem;
+}
+
+.upload-sub {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+  max-width: 280px;
+}
+
+.hidden-file-input {
+  display: none;
+}
+
+.scanner-laser {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent-mint), var(--accent-cyan), transparent);
+  box-shadow: 0 0 15px var(--accent-mint);
+  opacity: 0;
+  z-index: 10;
+}
+
+.upload-dropzone.scanning .scanner-laser {
+  opacity: 1;
+  animation: laserScan 2s linear infinite;
+}
+
+@keyframes laserScan {
+  0% { top: 0; }
+  50% { top: 100%; }
+  100% { top: 0; }
+}
+
+.scan-progress-box {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 7, 4, 0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  z-index: 15;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+}
+
+.scan-progress-box.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.progress-bar-bg {
+  width: 80%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-top: 1.25rem;
+  border: 1px solid var(--border-subtle);
+}
+
+.progress-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-emerald), var(--accent-mint));
+  box-shadow: 0 0 10px var(--accent-mint);
+  transition: width 0.2s linear;
+}
+
+.scan-status-text {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  color: var(--accent-mint);
+  margin-top: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+/* Result Preview Panel */
+.result-preview-card {
+  background: rgba(4, 12, 8, 0.75);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.result-status-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent-mint);
+  background: rgba(16, 249, 163, 0.12);
+  border: 1px solid rgba(16, 249, 163, 0.28);
+  padding: 0.25rem 0.85rem;
+  border-radius: var(--radius-full);
+}
+
+.species-preview-image-box {
+  width: 100%;
+  height: 210px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--border-glass);
+}
+
+.species-preview-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.confidence-bar-wrapper {
+  margin-top: 0.5rem;
+}
+
+.confidence-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 0.35rem;
+  color: var(--text-muted);
+}
+
+.confidence-bar-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.confidence-bar-fill {
+  width: 98.4%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-teal), var(--accent-mint));
+  box-shadow: 0 0 10px var(--accent-mint);
+  transition: width var(--transition-normal);
+}
+
+.species-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-glass);
+}
+
+.detail-item-label {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.2rem;
+}
+
+.detail-item-value {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.concept-demo-notice {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  border-top: 1px solid var(--border-glass);
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. Biodiversity At a Glance (Global Stats)
+   -------------------------------------------------------------------------- */
+.glance-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-top: 3.5rem;
+}
+
+.glance-card {
+  background: rgba(6, 16, 10, 0.8);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 1.75rem;
+  text-align: center;
+  backdrop-filter: blur(20px);
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-normal);
+}
+
+.glance-card:hover {
+  border-color: var(--border-highlight);
+  transform: translateY(-8px);
+  box-shadow: var(--glow-emerald);
+}
+
+.glance-number {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent-mint);
+  margin-bottom: 0.75rem;
+  text-shadow: 0 0 25px rgba(16, 249, 163, 0.4);
+}
+
+.glance-label {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.4rem;
+}
+
+.glance-sub {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   9. Section 5: Conservation Actions
+   -------------------------------------------------------------------------- */
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.75rem;
+  margin-top: 3.5rem;
+}
+
+.action-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 2.35rem 1.85rem;
+  transition: all var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.action-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-highlight);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), var(--glow-emerald);
+}
+
+.action-icon-wrapper {
+  width: 58px;
+  height: 58px;
+  border-radius: var(--radius-md);
+  background: rgba(16, 249, 163, 0.12);
+  border: 1px solid rgba(16, 249, 163, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-mint);
+  font-size: 1.6rem;
+  box-shadow: var(--glow-emerald);
+}
+
+.action-title {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.action-desc {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* --------------------------------------------------------------------------
+   10. Final CTA Section
+   -------------------------------------------------------------------------- */
+.cta-banner {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  padding: 6.5rem 3rem;
+  text-align: center;
+  border: 1px solid var(--border-highlight);
+  background: linear-gradient(135deg, rgba(5, 20, 12, 0.95) 0%, rgba(3, 8, 5, 0.95) 100%);
+  margin: 4rem 0 8rem;
+  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.8), var(--glow-emerald);
+}
+
+.cta-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.28;
+  filter: contrast(1.25) brightness(0.8);
+  z-index: 0;
+  transition: transform var(--transition-slow);
+}
+
+.cta-banner:hover .cta-bg-img {
+  transform: scale(1.04);
+}
+
+.cta-content {
+  position: relative;
+  z-index: 2;
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.cta-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+   11. Footer
+   -------------------------------------------------------------------------- */
+.footer {
+  background: #020503;
+  border-top: 1px solid var(--border-subtle);
+  padding: 5.5rem 0 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+
+.footer-brand-desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-top: 1rem;
+  max-width: 320px;
+  line-height: 1.65;
+}
+
+.footer-col-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.06em;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.footer-link {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  transition: color var(--transition-fast);
+}
+
+.footer-link:hover {
+  color: var(--accent-mint);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border-glass);
+  padding-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.concept-disclaimer {
+  color: var(--accent-mint);
+  opacity: 0.88;
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   12. Scroll Reveal Animations
+   -------------------------------------------------------------------------- */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay-1 { transition-delay: 0.12s; }
+.delay-2 { transition-delay: 0.24s; }
+.delay-3 { transition-delay: 0.36s; }
+.delay-4 { transition-delay: 0.48s; }
+
+/* --------------------------------------------------------------------------
+   13. Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .ecosystem-encyclopedia-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ecosystem-media-frame {
+    min-height: 380px;
+  }
+
+  .actions-grid, .glance-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ai-section-panel, .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  #cursor-glow {
+    display: none;
+  }
+
+  .nav-links, .nav-actions {
+    display: none;
+  }
+  
+  .mobile-toggle {
+    display: block;
+  }
+  
+  .nav-links.mobile-open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: rgba(3, 7, 4, 0.96);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 2rem;
+    gap: 1.5rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+  }
+
+  .glance-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-banner {
+    padding: 4rem 1.5rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .actions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+  
+  .preset-samples-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ecosystem-nav-tabs {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .eco-tab-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

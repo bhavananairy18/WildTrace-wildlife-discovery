@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WILDTRACE — Discover. Understand. Protect.</title>
+  <meta name="description" content="WildTrace is a premium AI-powered biodiversity discovery and conservation platform. Explore living world ecosystems, understand habitats, and take meaningful action to protect our living planet.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Ambient Cursor Glow Follower -->
+  <div id="cursor-glow"></div>
+
+  <!-- Ambient Bioluminescent Canvas Particle Background -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ==========================================
+       NAVIGATION BAR
+       ========================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand-logo" id="brand-logo" aria-label="WildTrace Home">
+        <div class="brand-icon">
+          <i data-lucide="compass"></i>
+        </div>
+        <span>WILDTRACE</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#intro" class="nav-link">Explore</a></li>
+          <li><a href="#living-world" class="nav-link">Living World</a></li>
+          <li><a href="#ai-identifier" class="nav-link">AI Scanner</a></li>
+          <li><a href="#metrics" class="nav-link">Global Metrics</a></li>
+          <li><a href="#conservation" class="nav-link">Conservation</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#ai-identifier" class="btn btn-primary" id="nav-cta-btn">
+          <i data-lucide="scan"></i>
+          <span>Identify a Species</span>
+        </a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================
+         HERO SECTION
+         ========================================== -->
+    <section class="hero-section" id="hero">
+      <div class="hero-bg">
+        <img src="https://images.unsplash.com/photo-1511497584788-876761c119ef?q=80&w=2000&auto=format&fit=crop" 
+             alt="Atmospheric Misty Deep Forest" 
+             class="hero-bg-img"
+             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511497584788-876761c119ef?q=80&w=2000&auto=format&fit=crop'">
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-content reveal-on-scroll">
+          <div class="live-signal-badge">
+            <span class="pulse-dot"></span>
+            <span>THE LIVING WORLD • ALWAYS IN MOTION</span>
+          </div>
+
+          <h1 class="heading-primary">
+            Every Species<br>
+            <span class="text-gradient">Leaves a Trace.</span>
+          </h1>
+
+          <p class="text-lead">
+            Explore the living world around you. Discover planetary ecosystems, understand their habitats, and take meaningful steps toward protecting the biodiversity we share.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#intro" class="btn btn-primary">
+              <span>Explore Biodiversity</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+            <a href="#ai-identifier" class="btn btn-secondary">
+              <i data-lucide="camera"></i>
+              <span>Identify a Species</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll-indicator">
+        <span>SCROLL TO DISCOVER</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- Natural Section Divider -->
+    <div class="section-divider">
+      <div class="divider-line"></div>
+      <div class="divider-badge">DISCOVER THE UNSEEN</div>
+    </div>
+
+    <!-- ==========================================
+         SECTION 1: INTRODUCTION (DISCOVER THE UNSEEN)
+         ========================================== -->
+    <section class="section intro-section" id="intro">
+      <div class="container">
+        <div class="intro-grid">
+          <div class="intro-image-wrapper reveal-on-scroll">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=1200&auto=format&fit=crop" 
+                 alt="Misty Nature Landscape"
+                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511497584788-876761c119ef?q=80&w=1200&auto=format&fit=crop'">
+            <div class="intro-glass-tag">
+              <i data-lucide="map-pin" style="color: var(--accent-mint)"></i>
+              <span>Pacific Northwest Old Growth — 47.6062° N</span>
+            </div>
+          </div>
+
+          <div class="intro-text-content reveal-on-scroll delay-1">
+            <div class="section-tag">THE UNSEEN WORLD</div>
+            <h2 class="heading-secondary">
+              The planet is full of stories.<br>
+              <span class="text-gradient">Most remain unseen.</span>
+            </h2>
+            <p>
+              Biodiversity isn't restricted to remote wilderness sanctuaries—it breathes in every wetland, forest canopy, coastal reef, and urban green space around us.
+            </p>
+            <div class="editorial-quote">
+              "To protect the natural world, we must first learn to see it clearly."
+            </div>
+            <p>
+              WildTrace bridges scientific observation and personal discovery. By blending visual intelligence with ecological context, we empower curious minds to trace the intricate webs of life that sustain our planet.
+            </p>
+
+            <a href="#living-world" class="explore-unseen-btn">
+              <span>Explore Planetary Ecosystems</span>
+              <i data-lucide="arrow-down-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Natural Section Divider -->
+    <div class="section-divider">
+      <div class="divider-line"></div>
+      <div class="divider-badge">EXPLORE THE LIVING WORLD</div>
+    </div>
+
+    <!-- ==========================================
+         SECTION 2: EXPLORE THE LIVING WORLD (SYNCHRONOUS ECOSYSTEM STAGE)
+         ========================================== -->
+    <section class="section living-world-section" id="living-world">
+      <div class="container">
+        <div class="reveal-on-scroll text-center" style="text-align: center;">
+          <div class="section-tag">EXPLORE THE LIVING WORLD</div>
+          <h2 class="heading-secondary">Planetary Ecosystems</h2>
+          <p class="text-lead" style="margin: 0 auto;">An interactive living encyclopedia. Click any ecosystem tab below to instantly explore its climate data, ecological importance, key species, threats, and conservation efforts.</p>
+        </div>
+
+        <div class="ecosystem-stage-wrapper reveal-on-scroll delay-1">
+          <!-- Ecosystem Navigation Control Tabs -->
+          <div class="ecosystem-nav-tabs">
+            <button class="eco-tab-btn active" data-eco="rainforest">
+              <i data-lucide="trees" class="eco-tab-icon"></i>
+              <span>Rainforests</span>
+            </button>
+            <button class="eco-tab-btn" data-eco="mountains">
+              <i data-lucide="mountain" class="eco-tab-icon"></i>
+              <span>Mountains</span>
+            </button>
+            <button class="eco-tab-btn" data-eco="oceans">
+              <i data-lucide="waves" class="eco-tab-icon"></i>
+              <span>Oceans</span>
+            </button>
+            <button class="eco-tab-btn" data-eco="grasslands">
+              <i data-lucide="sun" class="eco-tab-icon"></i>
+              <span>Grasslands</span>
+            </button>
+          </div>
+
+          <!-- Main Encyclopedic Ecosystem Showcase Grid -->
+          <div class="ecosystem-encyclopedia-grid">
+            <!-- Left Media Frame -->
+            <div class="ecosystem-media-frame">
+              <img id="eco-bg-img" class="ecosystem-bg-img" src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?q=80&w=1600&auto=format&fit=crop" alt="Ecosystem Media Frame">
+              <div class="ecosystem-glass-overlay"></div>
+
+              <div class="ecosystem-media-tags">
+                <div id="eco-location" class="eco-location-badge">Location</div>
+                <br>
+                <div class="eco-climate-badge">
+                  <i data-lucide="thermometer-sun" style="font-size:0.85rem; color:var(--accent-cyan);"></i>
+                  <span id="eco-climate">Climate info</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Information Panel -->
+            <div class="ecosystem-info-panel" id="eco-info-panel">
+              <div class="eco-header-box">
+                <span id="eco-biome-tag" class="eco-biome-tag">Biome</span>
+                <h2 id="eco-title" class="ecosystem-stage-title">Ecosystem Title</h2>
+              </div>
+
+              <!-- Ecological Importance -->
+              <div class="eco-detail-group">
+                <div class="eco-detail-title">
+                  <i data-lucide="globe" style="font-size:0.85rem;"></i>
+                  <span>ECOLOGICAL IMPORTANCE</span>
+                </div>
+                <div id="eco-importance" class="eco-detail-body">Importance text</div>
+              </div>
+
+              <!-- Major Threats -->
+              <div class="eco-detail-group">
+                <div class="eco-detail-title" style="color: #FCA5A5;">
+                  <i data-lucide="alert-triangle" style="font-size:0.85rem;"></i>
+                  <span>MAJOR THREATS</span>
+                </div>
+                <div id="eco-threats" class="eco-detail-body eco-threat-text">Threats text</div>
+              </div>
+
+              <!-- Conservation Efforts -->
+              <div class="eco-detail-group">
+                <div class="eco-detail-title">
+                  <i data-lucide="shield-check" style="font-size:0.85rem;"></i>
+                  <span>CONSERVATION INITIATIVES</span>
+                </div>
+                <div id="eco-conservation" class="eco-detail-body eco-conservation-text">Conservation text</div>
+              </div>
+
+              <!-- Key Native Indicator Species -->
+              <div class="eco-detail-group">
+                <div class="eco-detail-title">
+                  <i data-lucide="paw-print" style="font-size:0.85rem;"></i>
+                  <span>KEY NATIVE INDICATOR SPECIES</span>
+                </div>
+                <div id="eco-species-pills" class="native-species-pills"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Natural Section Divider -->
+    <div class="section-divider">
+      <div class="divider-line"></div>
+      <div class="divider-badge">AI VISION ENGINE</div>
+    </div>
+
+    <!-- ==========================================
+         SECTION 3: AI SPECIES IDENTIFIER
+         ========================================== -->
+    <section class="section ai-section" id="ai-identifier">
+      <div class="container">
+        <div class="reveal-on-scroll">
+          <div class="section-tag">NEURAL VISION ENGINE</div>
+          <h2 class="heading-secondary">
+            See something wild?<br>
+            <span class="text-gradient">Find out what it is.</span>
+          </h2>
+          <p class="text-lead">
+            Upload an image or select a sample preset below. Our visual discovery interface identifies the species and reveals its ecological context.
+          </p>
+        </div>
+
+        <div class="ai-section-panel reveal-on-scroll delay-1">
+          <!-- Left: Drag & Drop Dropzone & Sample Presets -->
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div class="upload-dropzone" id="upload-dropzone">
+              <div class="scanner-laser"></div>
+
+              <div class="upload-icon-box">
+                <i data-lucide="aperture"></i>
+              </div>
+              <h3 class="upload-title">Drop an image to begin discovery</h3>
+              <p class="upload-sub">Supports JPG, PNG or WEBP from nature walks or field observations.</p>
+
+              <button class="btn btn-primary" id="upload-btn">
+                <i data-lucide="upload"></i>
+                <span>Upload a Photo</span>
+              </button>
+
+              <input type="file" id="file-input" class="hidden-file-input" accept="image/*">
+
+              <!-- Scanning Progress Overlay -->
+              <div class="scan-progress-box" id="scan-progress-box">
+                <i data-lucide="loader" class="spin" style="font-size: 2rem; color: var(--accent-mint);"></i>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                </div>
+                <div class="scan-status-text" id="scan-status-text">Analyzing image tensor data...</div>
+              </div>
+            </div>
+
+            <!-- Instant Sample Presets Trigger -->
+            <div class="preset-samples-box">
+              <div class="preset-samples-title">OR CLICK A SAMPLE PRESET TO TEST AI SCAN:</div>
+              <div class="preset-samples-grid">
+                <button class="preset-sample-btn" 
+                        data-img="https://images.unsplash.com/photo-1456926631375-92c8ce872def?q=80&w=800&auto=format&fit=crop"
+                        data-common="Snow Leopard"
+                        data-scientific="Panthera uncia"
+                        data-category="Mammalia / Carnivora"
+                        data-habitat="Alpine Mountain Ranges"
+                        data-status="Vulnerable"
+                        data-confidence="98.9%">
+                  <img src="https://images.unsplash.com/photo-1456926631375-92c8ce872def?q=80&w=300&auto=format&fit=crop" 
+                       alt="Snow Leopard Preset"
+                       onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511497584788-876761c119ef?q=80&w=300&auto=format&fit=crop'">
+                  <span class="preset-sample-label">Snow Leopard</span>
+                </button>
+
+                <button class="preset-sample-btn" 
+                        data-img="https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=800&auto=format&fit=crop"
+                        data-common="Blue Morpho Butterfly"
+                        data-scientific="Morpho peleides"
+                        data-category="Insecta / Lepidoptera"
+                        data-habitat="Tropical Rainforest"
+                        data-status="Least Concern"
+                        data-confidence="99.4%">
+                  <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=300&auto=format&fit=crop" 
+                       alt="Blue Morpho Preset"
+                       onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511497584788-876761c119ef?q=80&w=300&auto=format&fit=crop'">
+                  <span class="preset-sample-label">Blue Morpho</span>
+                </button>
+
+                <button class="preset-sample-btn" 
+                        data-img="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?q=80&w=800&auto=format&fit=crop"
+                        data-common="Ocellaris Clownfish"
+                        data-scientific="Amphiprion ocellaris"
+                        data-category="Marine / Pomacentridae"
+                        data-habitat="Oceans & Coral Reefs"
+                        data-status="Least Concern"
+                        data-confidence="98.7%">
+                  <img src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?q=80&w=300&auto=format&fit=crop" 
+                       alt="Clownfish Preset"
+                       onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511497584788-876761c119ef?q=80&w=300&auto=format&fit=crop'">
+                  <span class="preset-sample-label">Clownfish</span>
+                </button>
+
+                <button class="preset-sample-btn" 
+                        data-img="https://images.unsplash.com/photo-1444464666168-49d633b86797?q=80&w=800&auto=format&fit=crop"
+                        data-common="Resplendent Quetzal"
+                        data-scientific="Pharomachrus mocinno"
+                        data-category="Avian / Trogoniformes"
+                        data-habitat="Cloud Forests"
+                        data-status="Near Threatened"
+                        data-confidence="99.1%">
+                  <img src="https://images.unsplash.com/photo-1444464666168-49d633b86797?q=80&w=300&auto=format&fit=crop" 
+                       alt="Quetzal Preset"
+                       onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511497584788-876761c119ef?q=80&w=300&auto=format&fit=crop'">
+                  <span class="preset-sample-label">Quetzal</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Result Preview Panel -->
+          <div class="result-preview-card">
+            <div class="result-header">
+              <div class="result-status-tag">
+                <i data-lucide="sparkles"></i>
+                <span>SPECIES DISCOVERED</span>
+              </div>
+              <span class="category-count-badge">DEMO IDENTIFICATION</span>
+            </div>
+
+            <div class="species-preview-image-box">
+              <img id="species-preview-img" 
+                   src="https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=800&auto=format&fit=crop" 
+                   alt="Blue Morpho Butterfly"
+                   onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511497584788-876761c119ef?q=80&w=800&auto=format&fit=crop'">
+            </div>
+
+            <div>
+              <h3 class="heading-secondary" style="font-size: 1.5rem; margin-bottom: 0.2rem;" id="preview-common-name">Blue Morpho Butterfly</h3>
+              <p style="font-style: italic; color: var(--accent-mint); font-size: 0.9rem;" id="preview-sci-name">Morpho peleides</p>
+            </div>
+
+            <div class="confidence-bar-wrapper">
+              <div class="confidence-header">
+                <span>MATCH CONFIDENCE</span>
+                <strong id="preview-confidence" style="color: var(--accent-mint)">98.4%</strong>
+              </div>
+              <div class="confidence-bar-track">
+                <div class="confidence-bar-fill" id="preview-confidence-fill"></div>
+              </div>
+            </div>
+
+            <div class="species-details-grid">
+              <div>
+                <div class="detail-item-label">CATEGORY</div>
+                <div class="detail-item-value" id="preview-category">Insecta / Lepidoptera</div>
+              </div>
+              <div>
+                <div class="detail-item-label">PRIMARY HABITAT</div>
+                <div class="detail-item-value" id="preview-habitat">Tropical Rainforest</div>
+              </div>
+              <div>
+                <div class="detail-item-label">CONSERVATION STATUS</div>
+                <div class="detail-item-value" style="color: var(--accent-mint);" id="preview-status">Least Concern</div>
+              </div>
+              <div>
+                <div class="detail-item-label">GEOGRAPHIC RANGE</div>
+                <div class="detail-item-value">Neotropics / Central America</div>
+              </div>
+            </div>
+
+            <div class="concept-demo-notice">
+              <i data-lucide="info" style="font-size: 0.8rem; vertical-align: middle;"></i>
+              <span>Product concept UI — Uploading or selecting a preset triggers a simulated neural scan.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Natural Section Divider -->
+    <div class="section-divider">
+      <div class="divider-line"></div>
+      <div class="divider-badge">GLOBAL METRICS</div>
+    </div>
+
+    <!-- ==========================================
+         SECTION 4: BIODIVERSITY AT A GLANCE (GLOBAL METRICS)
+         ========================================== -->
+    <section class="section glance-section" id="metrics">
+      <div class="container">
+        <div class="reveal-on-scroll text-center" style="text-align: center;">
+          <div class="section-tag">GLOBAL METRICS</div>
+          <h2 class="heading-secondary">Biodiversity at a glance.</h2>
+          <p class="text-lead" style="margin: 0 auto;">Quantifying the scale of planetary life and the urgent imperative for global protection.</p>
+        </div>
+
+        <div class="glance-grid">
+          <div class="glance-card reveal-on-scroll delay-1">
+            <div class="glance-number" data-target="8.7" data-suffix="M+" data-float="true">0</div>
+            <div class="glance-label">Estimated Species</div>
+            <div class="glance-sub">Total eukaryotic species existing on Earth</div>
+          </div>
+
+          <div class="glance-card reveal-on-scroll delay-2">
+            <div class="glance-number" data-target="1.0" data-suffix="M+" data-float="true">0</div>
+            <div class="glance-label">Species at Risk</div>
+            <div class="glance-sub">Facing extinction within coming decades</div>
+          </div>
+
+          <div class="glance-card reveal-on-scroll delay-3">
+            <div class="glance-number" data-target="75" data-suffix="%" data-float="false">0</div>
+            <div class="glance-label">Land Altered</div>
+            <div class="glance-sub">Terrestrial surface significantly impacted by humans</div>
+          </div>
+
+          <div class="glance-card reveal-on-scroll delay-4">
+            <div class="glance-number" style="font-size: clamp(2rem, 3.2vw, 2.75rem);" data-target="30" data-suffix="% BY 2030" data-float="false">0</div>
+            <div class="glance-label">Global Conservation Target</div>
+            <div class="glance-sub">International goal to protect at least 30% of the world's land and oceans by 2030.</div>
+          </div>
+        </div>
+        <p style="text-align: center; font-size: 0.8rem; color: var(--text-dim); margin-top: 2rem;">
+          Data source indicators based on IPBES Global Assessment & IUCN Red List estimates.
+        </p>
+      </div>
+    </section>
+
+    <!-- Natural Section Divider -->
+    <div class="section-divider">
+      <div class="divider-line"></div>
+      <div class="divider-badge">CONSERVATION ACTIONS</div>
+    </div>
+
+    <!-- ==========================================
+         SECTION 5: CONSERVATION ACTIONS & THREATS
+         ========================================== -->
+    <section class="section conservation-section" id="conservation">
+      <div class="container">
+        <div class="reveal-on-scroll">
+          <div class="section-tag">REAL-WORLD IMPACT</div>
+          <h2 class="heading-secondary">
+            Discovery is only the beginning.
+          </h2>
+          <p class="text-lead">Transform curiosity into protection through simple, tangible actions that restore local ecosystems.</p>
+        </div>
+
+        <div class="actions-grid">
+          <!-- Action 1 -->
+          <div class="action-card reveal-on-scroll delay-1">
+            <div class="action-icon-wrapper">
+              <i data-lucide="sprout"></i>
+            </div>
+            <h3 class="action-title">Plant Native</h3>
+            <p class="action-desc">Support local biodiversity by reintroducing indigenous plants that provide natural shelter and nourishment.</p>
+          </div>
+
+          <!-- Action 2 -->
+          <div class="action-card reveal-on-scroll delay-2">
+            <div class="action-icon-wrapper">
+              <i data-lucide="droplet"></i>
+            </div>
+            <h3 class="action-title">Protect Habitats</h3>
+            <p class="action-desc">Help preserve clean waterways, forest corridors, and natural reserves essential for species survival.</p>
+          </div>
+
+          <!-- Action 3 -->
+          <div class="action-card reveal-on-scroll delay-3">
+            <div class="action-icon-wrapper">
+              <i data-lucide="flower2"></i>
+            </div>
+            <h3 class="action-title">Support Pollinators</h3>
+            <p class="action-desc">Create pesticide-free havens where wild bees, butterflies, and hummingbirds can feed safely.</p>
+          </div>
+
+          <!-- Action 4 -->
+          <div class="action-card reveal-on-scroll delay-4">
+            <div class="action-icon-wrapper">
+              <i data-lucide="recycle"></i>
+            </div>
+            <h3 class="action-title">Reduce Impact</h3>
+            <p class="action-desc">Adopt sustainable daily habits that decrease plastic pollution and minimize ecological footprints.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         FINAL CTA SECTION
+         ========================================== -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-banner reveal-on-scroll">
+          <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2000&auto=format&fit=crop" 
+               alt="Forest Sunbeams Background" 
+               class="cta-bg-img"
+               onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511497584788-876761c119ef?q=80&w=2000&auto=format&fit=crop'">
+          
+          <div class="cta-content">
+            <div class="section-tag">BEGIN YOUR JOURNEY</div>
+            <h2 class="heading-primary">
+              Start with curiosity.<br>
+              <span class="text-gradient">Leave a positive trace.</span>
+            </h2>
+            <p class="text-lead" style="margin: 0 auto;">
+              Every discovery is a chance to understand the living world a little better.
+            </p>
+
+            <div class="cta-actions">
+              <a href="#intro" class="btn btn-primary">
+                <span>Start Exploring</span>
+                <i data-lucide="compass"></i>
+              </a>
+              <a href="#conservation" class="btn btn-secondary">
+                <span>Take Action</span>
+                <i data-lucide="heart"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="brand-logo">
+            <div class="brand-icon">
+              <i data-lucide="compass"></i>
+            </div>
+            <span>WILDTRACE</span>
+          </a>
+          <p class="footer-brand-desc">
+            Discover. Understand. Protect. A premium AI-powered biodiversity discovery and conservation platform concept.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">EXPLORE</h4>
+          <ul class="footer-links">
+            <li><a href="#living-world" class="footer-link">Rainforest Canopy</a></li>
+            <li><a href="#living-world" class="footer-link">Alpine Mountains</a></li>
+            <li><a href="#living-world" class="footer-link">Coral Reef Oceans</a></li>
+            <li><a href="#living-world" class="footer-link">Savanna Grasslands</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">CONSERVATION</h4>
+          <ul class="footer-links">
+            <li><a href="#conservation" class="footer-link">Native Flora</a></li>
+            <li><a href="#conservation" class="footer-link">Habitat Preservation</a></li>
+            <li><a href="#conservation" class="footer-link">Pollinator Havens</a></li>
+            <li><a href="#conservation" class="footer-link">Real-World Action</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">PLATFORM</h4>
+          <ul class="footer-links">
+            <li><a href="#ai-identifier" class="footer-link">Neural Vision Scanner</a></li>
+            <li><a href="#living-world" class="footer-link">Living World biomes</a></li>
+            <li><a href="#metrics" class="footer-link">Global Metrics</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 WILDTRACE. All rights reserved.</div>
+        <div class="concept-disclaimer">
+          A concept for discovering and protecting biodiversity. Designed as a web product demo.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Script -->
+  <script src="js/app.js"></script>
+
+  <!-- Initialize Lucide Icons -->
+  <script>
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
